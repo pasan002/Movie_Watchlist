@@ -1,5 +1,21 @@
 [
   {
+    "id": "32c26338-ac3e-4771-b57a-8b300b43c8d8",
+    "title": "Baby Driver",
+    "releaseYear": 2017,
+    "genre": "Action",
+    "duration": 115,
+    "director": "Edgar Wright",
+    "posterUrl": "/pics/baby driver.jpg",
+    "description": "Baby Driver (2017) is an R-rated action-heist film written and directed by Edgar Wright, following a music-obsessed getaway driver who tries to quit crime after falling for a waitress. It runs 113 minutes (with some listings noting up to 115–117 minutes), was made on a $34 million budget, and grossed about $227 million worldwide.",
+    "review": "Good movie, great actions",
+    "status": "WATCHED",
+    "rating": 7.5,
+    "isFavorite": false,
+    "watchedDate": "2026-12-09",
+    "addedDate": "2026-12-20T15:06:19.030Z"
+  },
+  {
     "id": "seed-1",
     "title": "Inception",
     "releaseYear": 2010,
