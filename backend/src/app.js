@@ -1,13 +1,19 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { createMoviesRouter } from './routes/movies.routes.js';
 import { createStatsRouter } from './routes/stats.routes.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const picsDir = path.join(__dirname, '..', '..', 'pics');
 
 export function createApp(storage) {
   const app = express();
 
   app.use(cors());
   app.use(express.json());
+  app.use('/pics', express.static(picsDir));
 
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok' });

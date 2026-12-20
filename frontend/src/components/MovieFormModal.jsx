@@ -256,10 +256,10 @@ export default function MovieFormModal({ isOpen, movie, onClose, onSave }) {
                 Poster URL (optional)
               </label>
               <input
-                type="url"
+                type="text"
                 value={form.posterUrl}
                 onChange={(e) => setForm({ ...form, posterUrl: e.target.value })}
-                placeholder="https://..."
+                placeholder="https://... or /pics/poster.jpg"
                 className="w-full rounded-lg border border-gray-700 bg-[#101827] px-3 py-2 text-sm text-[#F9FAFB] focus:border-[#E50914] focus:outline-none"
               />
             </div>
