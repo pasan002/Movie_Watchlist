@@ -182,4 +182,36 @@ describe('Movie Watchlist REST API & Persistence', () => {
     assert.equal(stats.viewingActivity.length, 1);
     assert.equal(stats.viewingActivity[0].month, '2026-10');
   });
+
+  it('handles concurrent writes safely without data loss and returns 404 for missing records', async () => {
+    const titles = ['Movie A', 'Movie B', 'Movie C', 'Movie D', 'Movie E'];
+    const responses = await Promise.all(
+      titles.map((title) =>
+        fetch(`${ctx.baseUrl}/api/movies`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, status: 'PLANNED' }),
+        })
+      )
+    );
+    for (const res of responses) {
+      assert.equal(res.status, 201);
+    }
+
+    const listRes = await fetch(`${ctx.baseUrl}/api/movies`);
+    const listData = await listRes.json();
+    assert.equal(listData.length, 5);
+
+    const missingPut = await fetch(`${ctx.baseUrl}/api/movies/non-existent-id`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Updated' }),
+    });
+    assert.equal(missingPut.status, 404);
+
+    const missingDel = await fetch(`${ctx.baseUrl}/api/movies/non-existent-id`, {
+      method: 'DELETE',
+    });
+    assert.equal(missingDel.status, 404);
+  });
 });

@@ -50,6 +50,7 @@ The React app runs at `http://localhost:5173` and proxies `/api` requests to `ht
 cd backend
 npm test
 ```
+See [TEST_RESULTS.md](./TEST_RESULTS.md) for the full automated API and functional UI test report.
 
 ## REST API Endpoints
 | Method & Route | Purpose |
